@@ -1,0 +1,50 @@
+        Scanner sc = new Scanner(System.in);
+
+        if (!sc.hasNextInt()) {
+            System.out.println("false");
+            return;
+        }
+        int n = sc.nextInt();
+
+        long[] a = new long[n];
+        for (int i = 0; i < n; i++) {
+            if (sc.hasNextLong()) {
+                a[i] = sc.nextLong();
+            } else if (sc.hasNextInt()) {
+                a[i] = sc.nextInt();
+            } else {
+                a[i] = 0; 
+            }
+        }
+
+        if (n < 3) {
+            System.out.println("false");
+            return;
+        }
+
+        long total = 0;
+        for (long v : a) total += v;
+
+        if (total % 3 != 0) {
+            System.out.println("false");
+            return;
+        }
+
+        long target = total / 3;
+        long prefix = 0;
+        int foundFirst = 0;
+
+        for (int i = 0; i < n; i++) {
+            prefix += a[i];
+
+            if (prefix == 2 * target && foundFirst > 0 && i < n - 1) {
+                System.out.println("true");
+                return;
+            }
+
+            if (prefix == target) {
+                foundFirst++;
+            }
+        }
+
+        System.out.println("false");
